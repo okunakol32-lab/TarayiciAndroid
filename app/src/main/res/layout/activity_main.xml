@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="8dp">
+        <EditText android:id="@+id/editAddress" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:hint="http://192.168.1.10:5000"
+            android:inputType="textUri" android:textSize="14sp" />
+        <Button android:id="@+id/buttonConnect" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Bağlan" />
+        <Button android:id="@+id/buttonQr" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="QR" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/textStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="12dp"
+        android:maxLines="3" android:textSize="12sp" android:text="PC'ye bağlı değil" />
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="6dp" android:max="100" />
+
+    <!-- 3:4 alan: önizleme, hayalet ve çerçeve aynı boyutta (boyut kodda ayarlanır) -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <FrameLayout android:id="@+id/cameraBox" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:layout_gravity="center">
+            <androidx.camera.view.PreviewView android:id="@+id/preview"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ImageView android:id="@+id/ghost" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:alpha="0.3" android:scaleType="fitCenter"
+                android:importantForAccessibility="no" />
+            <com.tarayici.app.ui.OverlayView android:id="@+id/overlay"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center">
+        <Spinner android:id="@+id/spinnerMode" android:layout_width="0dp"
+            android:layout_height="48dp" android:layout_weight="1" />
+        <CheckBox android:id="@+id/checkLock" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Kilit" />
+        <CheckBox android:id="@+id/checkGhost" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Hayalet" android:checked="true" />
+        <Button android:id="@+id/buttonReset" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Sıfırla" />
+    </LinearLayout>
+
+    <Button android:id="@+id/buttonShutter" android:layout_width="match_parent"
+        android:layout_height="64dp" android:layout_marginHorizontal="12dp" android:text="ÇEK" />
+    <TextView android:id="@+id/textCounts" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center" android:padding="4dp" />
+</LinearLayout>
